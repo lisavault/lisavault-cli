@@ -1,0 +1,52 @@
+{
+  "name": "@lisavault/cli",
+  "version": "0.1.0",
+  "description": "LisaVault on the command line: give programs and AI agents your secrets without showing them.",
+  "type": "module",
+  "bin": {
+    "lisavault": "dist/lisavault.mjs"
+  },
+  "files": [
+    "dist/lisavault.mjs",
+    "dist/lisavault.mjs.LEGAL.txt",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "lisavault",
+    "password-manager",
+    "secrets",
+    "cli",
+    "mcp",
+    "ai-agents",
+    "zero-knowledge",
+    "env"
+  ],
+  "homepage": "https://www.lisavault.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lisavault/lisavault-cli.git"
+  },
+  "bugs": {
+    "email": "trakkzyai@gmail.com"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc -p .",
+    "test": "vitest run",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "esbuild": "^0.25.12",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.12"
+  }
+}
