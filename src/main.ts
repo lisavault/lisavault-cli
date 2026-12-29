@@ -19,7 +19,9 @@ import {
 import { readAccount, readAgents, removeAll, writeAccount, type Account } from './store'
 import { grantableFolders, loadVault, myKeys } from './vault'
 
-const VERSION = '0.1.0'
+/** From package.json, put in by the build (scripts/build.mjs `define`), so there is one version number. */
+declare const __LV_VERSION__: string
+const VERSION = __LV_VERSION__
 
 const HELP = `LisaVault on the command line — give programs your secrets without showing them.
 

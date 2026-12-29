@@ -33,7 +33,8 @@ import { loadScopedItems } from './vault'
  * Nothing but protocol messages is ever written to stdout.
  */
 
-export const SERVER_VERSION = '0.1.1'
+declare const __LV_VERSION__: string
+export const SERVER_VERSION = __LV_VERSION__
 const PROTOCOL_VERSIONS = ['2025-06-18', '2025-03-26', '2024-11-05']
 
 /** Only names tools this agent actually has: an agent told about a tool it lacks wastes a turn looking for it. */
