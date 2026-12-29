@@ -33,13 +33,16 @@ import { loadScopedItems } from './vault'
  * Nothing but protocol messages is ever written to stdout.
  */
 
-export const SERVER_VERSION = '0.1.0'
+export const SERVER_VERSION = '0.1.1'
 const PROTOCOL_VERSIONS = ['2025-06-18', '2025-03-26', '2024-11-05']
 
-const INSTRUCTIONS = `LisaVault keeps the user's secrets. You can USE secrets without seeing them.
+/** Only names tools this agent actually has: an agent told about a tool it lacks wastes a turn looking for it. */
+export const instructionsFor = (allowWrite: boolean): string => `LisaVault keeps the user's secrets. You can USE secrets without seeing them.
 - Find items with search_items (you get names and field names, never values).
 - To run something that needs a secret, call run_with_secrets with environment variables set to references like lv://<item name or id>/password. The program receives the real value; output you get back shows <concealed by LisaVault> where a secret appeared.
-- Never ask the user to paste a password, key or token into the chat. Store new ones with create_item (generate the password there so it never appears in the conversation).
+- Never ask the user to paste a password, key or token into the chat. ${allowWrite
+    ? 'Store new ones with create_item (generate the password there so it never appears in the conversation).'
+    : 'This agent cannot save new items; ask the user to add them in LisaVault.'}
 - The user approves each request on their screen. If a request is denied, do not retry it in a loop; ask the user.`
 
 type Json = Record<string, unknown>
@@ -77,7 +80,9 @@ export function toolsFor(profile: AgentProfile): Tool[] {
     },
     {
       name: 'generate_password',
-      description: 'Make a new random password or passphrase. To store a new secret without it appearing in the conversation, use create_item with generate_password instead.',
+      description: profile.allowWrite
+        ? 'Make a new random password or passphrase. To store a new secret without it appearing in the conversation, use create_item with generate_password instead.'
+        : 'Make a new random password or passphrase. It is shown to you, so it is in the conversation.',
       inputSchema: {
         type: 'object',
         properties: {
@@ -343,11 +348,12 @@ export function startMcp(options: McpOptions): Promise<void> {
     switch (method) {
       case 'initialize': {
         const asked = String(params.protocolVersion ?? '')
+        const allowWrite = await grant().then(({ profile }) => profile.allowWrite === true, () => false)
         reply({
           protocolVersion: PROTOCOL_VERSIONS.includes(asked) ? asked : PROTOCOL_VERSIONS[0],
           capabilities: { tools: { listChanged: false } },
           serverInfo: { name: 'lisavault', version: SERVER_VERSION },
-          instructions: INSTRUCTIONS,
+          instructions: instructionsFor(allowWrite),
         })
         return
       }

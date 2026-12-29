@@ -1,6 +1,6 @@
 {
   "name": "@lisavault/cli",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "LisaVault on the command line: give programs and AI agents your secrets without showing them.",
   "type": "module",
   "bin": {

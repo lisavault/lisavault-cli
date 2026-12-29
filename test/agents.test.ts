@@ -82,4 +82,10 @@ describe('tools offered to an agent', () => {
     expect(names({ ...base, allowWrite: true })).toContain('create_item')
     expect(names({ ...base, allowReveal: true })).toContain('reveal_secret')
   })
+
+  it('instructions name create_item only when the agent may write', async () => {
+    const { instructionsFor } = await import('../src/mcp')
+    expect(instructionsFor(false)).not.toContain('create_item')
+    expect(instructionsFor(true)).toContain('create_item')
+  })
 })
