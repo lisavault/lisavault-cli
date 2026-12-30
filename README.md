@@ -113,9 +113,18 @@ Files live in `~/.config/lisavault` (or `$LISAVAULT_CONFIG_DIR`), readable by yo
 
 ## Building from source
 
-The tool is built against the LisaVault web app's encryption and vault code. The encryption
-part is public ([lisavault-crypto](https://github.com/lisavault/lisavault-crypto)); the rest of
-the web app is not open source yet, so this repository cannot be built on its own until it is.
+The tool is built against the LisaVault web app's encryption and vault code rather than a copy
+of it. Clone the [web app](https://github.com/lisavault/lisavault-web) next to this repository,
+into a folder named `bitsaver-webfrontend` (the project's original internal name, which the build
+expects), then build here:
+
+```bash
+git clone https://github.com/lisavault/lisavault-web bitsaver-webfrontend
+git clone https://github.com/lisavault/lisavault-cli
+(cd bitsaver-webfrontend && npm ci)
+cd lisavault-cli && npm ci && npm test && npm run build
+```
+
 The published npm package is complete and needs nothing else.
 
 ## Licence
